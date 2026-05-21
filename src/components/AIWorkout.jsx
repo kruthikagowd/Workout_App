@@ -1,6 +1,18 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const AIWorkout = () => {
+
+  // PROTECT PAGE
+  useEffect(() => {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+
+      window.location.href = "/login";
+    }
+
+  }, []);
 
   const [formData, setFormData] = useState({
     age: "",
@@ -49,7 +61,10 @@ const AIWorkout = () => {
             "Content-Type": "application/json",
           },
 
-          body: JSON.stringify(formData),
+          body: JSON.stringify({
+            ...formData,
+            user: localStorage.getItem("user")
+          }),
         }
       );
 
@@ -68,6 +83,7 @@ const AIWorkout = () => {
   };
 
   return (
+
     <div className="min-h-screen bg-gray-900 text-white py-24 px-4">
 
       <div className="max-w-5xl mx-auto bg-gray-800 rounded-3xl shadow-2xl p-10">

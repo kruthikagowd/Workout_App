@@ -32,7 +32,7 @@ const LandingPage = () => {
 
         <div className="flex gap-5 justify-center flex-wrap">
           <Link
-            to="/ai-workout"
+            to="/login"
             className="bg-green-500 hover:bg-green-600 px-8 py-4 rounded-xl text-lg font-bold text-white transition duration-300"
           >
             Get Started
