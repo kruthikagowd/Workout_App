@@ -37,6 +37,7 @@ with app.app_context():
 # HOME ROUTE
 @app.route('/')
 def home():
+
     return 'Database Connected ✅'
 
 # REGISTER API
@@ -284,6 +285,29 @@ FITNESS TIPS
     return jsonify({
         'workout': workout
     })
+
+# GET WORKOUT HISTORY
+@app.route('/workout-history/<user>', methods=['GET'])
+def get_workout_history(user):
+
+    workouts = WorkoutHistory.query.filter_by(
+        user_email=user
+    ).all()
+
+    history = []
+
+    for workout in workouts:
+
+        history.append({
+
+            'goal': workout.goal,
+
+            'bmi': workout.bmi,
+
+            'workout_plan': workout.workout_plan
+        })
+
+    return jsonify(history)
 
 if __name__ == '__main__':
     app.run(debug=True)
